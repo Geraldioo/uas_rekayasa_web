@@ -13,8 +13,10 @@
                 <div class="ticket-wrap">
                     <article class="ticket-h" style="--h: {{ ($p->event->kategori_event_id * 67) % 360 }}">
                         <div class="th-stub">
-                            <small>Kode tiket</small>
-                            <strong class="th-code">{{ $p->kode_tiket }}</strong>
+                            <div class="th-code-wrap">
+                                <small>Kode tiket</small>
+                                <strong class="th-code">{{ $p->kode_tiket }}</strong>
+                            </div>
                             <x-status :value="$p->status" />
                         </div>
                         <div class="th-main">

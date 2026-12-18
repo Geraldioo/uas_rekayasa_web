@@ -8,7 +8,7 @@
             <i class="bi bi-wifi-off"></i>
             <div class="fw-semibold" id="event-error-text"></div>
         </div>
-        <table class="table table-hover align-middle">
+        <table class="table table-hover align-middle table-stack">
             <thead>
                 <tr>
                     <th>Event</th>
@@ -48,7 +48,7 @@
                 judul.appendChild(el('div', 'fw-bold', e.judul));
                 judul.appendChild(el('small', 'text-secondary', e.kategori ? e.kategori.nama : '-'));
                 const tanggal = new Date(e.tanggal_event).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-                body.appendChild(buatBaris([judul, tanggal, meter(e.terisi, e.kuota), pill(e.pendaftaran_dibuka ? 'buka' : 'tutup')]));
+                body.appendChild(buatBaris([judul, tanggal, meter(e.terisi, e.kuota), pill(e.pendaftaran_dibuka ? 'buka' : 'tutup')], ['Event', 'Tanggal', 'Kursi terisi', 'Pendaftaran'], 2));
             });
         }).catch(function (err) {
             body.innerHTML = '';

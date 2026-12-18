@@ -7,6 +7,7 @@
         <span class="shape s1"></span>
         <span class="shape s2"></span>
         <span class="shape s3"></span>
+        <x-festive />
         <span class="sticker"><i class="bi bi-ticket-perforated-fill"></i>Peserta</span>
         <h1>Halo, {{ strtok(auth()->user()->name, ' ') }}.</h1>
         <p>{{ now()->translatedFormat('l, d F Y') }}. Temukan seminar berikutnya dan cek status tiketmu di sini.</p>
@@ -33,6 +34,8 @@
         </div>
     </div>
 
+    <x-ribbon />
+
     @include('partials.api-events')
 
     <div class="card enter mt-4" style="--i: 4">
@@ -45,7 +48,7 @@
                 <i class="bi bi-wifi-off"></i>
                 <div class="fw-semibold" id="pendaftaran-error-text"></div>
             </div>
-            <table class="table align-middle">
+            <table class="table align-middle table-stack">
                 <thead>
                     <tr><th>Kode tiket</th><th>Event</th><th>Status</th></tr>
                 </thead>
@@ -78,7 +81,7 @@
                 return;
             }
             res.data.forEach(function (p) {
-                body.appendChild(buatBaris([el('strong', null, p.kode_tiket), p.event ? p.event.judul : '-', pill(p.status)]));
+                body.appendChild(buatBaris([el('strong', null, p.kode_tiket), p.event ? p.event.judul : '-', pill(p.status)], ['Kode tiket', 'Event', 'Status']));
             });
         }).catch(function (err) {
             body.innerHTML = '';

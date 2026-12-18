@@ -152,13 +152,6 @@
 
         .sk-brand:hover .sk-brand-mark { transform: rotate(8deg) scale(1.1); }
 
-        .sk-menu-wrap {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex: 1;
-        }
-
         .sk-menu {
             display: flex;
             gap: .25rem;
@@ -249,28 +242,13 @@
 
         .icon-btn:hover { transform: rotate(18deg) scale(1.06); background: var(--surface-2); }
 
-        .sk-toggler { display: none; }
-
-        @media (max-width: 880px) {
-            .sk-toggler { display: grid; margin-left: auto; }
-            .sk-menu-wrap {
-                display: none;
-                width: 100%;
-                flex-direction: column;
-                align-items: stretch;
-                padding-bottom: .5rem;
-            }
-            .sk-menu-wrap.open { display: flex; animation: enter .35s var(--ease); }
-            .sk-menu { flex-direction: column; }
-            .sk-right { margin-left: 0; justify-content: space-between; }
-        }
-
         .sk-main {
             width: 100%;
             max-width: 1180px;
             margin: 0 auto;
             padding: 2rem 1.25rem 4rem;
             flex: 1;
+            min-width: 0;
         }
 
         .sk-footer {
@@ -1048,6 +1026,306 @@
 
         .detail-text { color: var(--muted); line-height: 1.7; max-width: 70ch; }
 
+
+        .sk-bottom { display: none; }
+
+        @keyframes pop {
+            0% { transform: scale(.55); }
+            60% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-8deg); }
+            50% { transform: rotate(8deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: .35; transform: scale(.8) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+        }
+
+        @keyframes marquee {
+            to { transform: translateX(-50%); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg) scale(1.06); }
+        }
+
+        .poster {
+            padding-top: clamp(3.6rem, 7vw, 4.6rem);
+        }
+
+        .poster > .sticker,
+        .poster > h1,
+        .poster > p,
+        .poster > div {
+            position: relative;
+            z-index: 1;
+        }
+
+        .sticker { animation: wiggle 3.2s ease-in-out infinite; }
+
+        .bunting {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .bunting::before {
+            content: "";
+            position: absolute;
+            top: 7px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, .6);
+        }
+
+        .bunting span {
+            width: 30px;
+            height: 38px;
+            margin-top: 8px;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: 50% 0;
+            animation: swing 3.2s ease-in-out infinite;
+            animation-delay: calc(var(--i) * -.45s);
+            background: var(--sun);
+        }
+
+        .bunting span:nth-child(4n+2) { background: var(--coral); }
+        .bunting span:nth-child(4n+3) { background: #ffffff; }
+        .bunting span:nth-child(4n) { background: #35c7ff; }
+
+        .spark {
+            position: absolute;
+            z-index: 0;
+            color: var(--sun);
+            pointer-events: none;
+            animation: twinkle 2.6s ease-in-out infinite;
+        }
+
+        .spark.sp1 { right: 22%; top: 38%; font-size: 1.6rem; }
+        .spark.sp2 { right: 9%; bottom: 14%; font-size: 1.2rem; color: #fff; animation-delay: -.9s; }
+        .spark.sp3 { right: 36%; bottom: 12%; font-size: 1.5rem; color: var(--coral); animation-delay: -1.6s; }
+
+        .ribbon-wrap {
+            overflow: hidden;
+            padding: .9rem 0;
+            margin: .6rem 0 1.4rem;
+        }
+
+        .ribbon {
+            background: var(--sun);
+            color: #12122b;
+            transform: rotate(-1.3deg);
+            margin: 0 -2rem;
+            padding: .7rem 0;
+            border-top: 2px solid #12122b;
+            border-bottom: 2px solid #12122b;
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 1.15rem;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ribbon-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+
+        .ribbon:hover .ribbon-track { animation-play-state: paused; }
+        .ribbon-track span, .ribbon-track i { margin-right: 1.4rem; }
+        .ribbon-track i { color: var(--coral); font-size: .9rem; }
+
+        .stat { overflow: hidden; }
+
+        .stat::after {
+            content: "";
+            position: absolute;
+            right: -26px;
+            top: -26px;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: var(--c);
+            opacity: .28;
+            transition: transform .5s var(--ease);
+        }
+
+        .stat:hover::after { transform: scale(1.4); }
+
+        .th-code-wrap { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+
+        .table-stack tbody td.cell-block { min-width: 170px; }
+
+        .info-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+        @media (max-width: 880px) {
+            .sk-menu { display: none; }
+            .sk-nav-inner { padding: .6rem 1rem; flex-wrap: nowrap; }
+            .sk-right { gap: .45rem; }
+            .sk-main { padding: 1.25rem .9rem 2rem; }
+            .sk-footer { display: none; }
+
+            body.has-bottom { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+            .sk-bottom {
+                display: flex;
+                gap: .2rem;
+                position: fixed;
+                left: 12px;
+                right: 12px;
+                bottom: calc(10px + env(safe-area-inset-bottom));
+                z-index: 1040;
+                padding: .4rem;
+                border-radius: 24px;
+                background: color-mix(in srgb, var(--surface) 90%, transparent);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid var(--line);
+                box-shadow: 0 22px 40px -16px rgba(18, 18, 43, .6);
+            }
+
+            .sk-bottom a {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: .15rem;
+                padding: .5rem .2rem;
+                border-radius: 18px;
+                color: var(--muted);
+                font-size: .68rem;
+                font-weight: 700;
+                transition: background-color .25s, color .25s;
+            }
+
+            .sk-bottom a i { font-size: 1.3rem; line-height: 1; }
+            .sk-bottom a.active { background: var(--ink); color: var(--bg); }
+            .sk-bottom a.active i { color: var(--sun); animation: pop .5s var(--ease); }
+
+            .toast-stack { top: 64px; right: 12px; left: 12px; width: auto; }
+
+            .page-actions { width: 100%; }
+            .page-actions .btn { flex: 1; text-align: center; }
+
+            .toolbar > * { flex: 1 1 100% !important; }
+            .toolbar select { flex-basis: 100%; }
+
+            .poster { border-radius: 24px; padding: 3.6rem 1.3rem 1.6rem; }
+            .poster h1 { font-size: 2.1rem; }
+            .poster .s1 { width: 190px; height: 190px; right: -70px; top: -70px; }
+            .poster .s2 { width: 110px; height: 110px; right: 60px; bottom: -60px; }
+            .poster .s3 { display: none; }
+            .spark { display: none; }
+            .bunting span:nth-child(n+11) { display: none; }
+
+            .stat { padding: 1rem; }
+            .stat-num { font-size: 2rem; }
+
+            .ribbon { margin: 0 -1rem; font-size: 1rem; }
+
+            .btn-icon { width: 40px; height: 40px; }
+
+            .th-actions form { flex-wrap: wrap; width: 100%; }
+            .th-actions input[type=file] { flex: 1 1 100%; max-width: none; }
+            .th-actions .btn { flex: 1; }
+
+            .card:has(.table-stack) { background: transparent; border: 0; box-shadow: none; }
+            .card:has(.table-stack) > .card-header { padding: .2rem .2rem .8rem; }
+            .card:has(.table-stack) .table-card { padding: 0; overflow: visible; }
+
+            .table-stack, .table-stack tbody, .table-stack tr, .table-stack td { display: block; width: 100%; }
+            .table-stack thead { display: none; }
+
+            .table-stack tbody tr {
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 20px;
+                padding: .45rem 1rem;
+                margin-bottom: .8rem;
+                box-shadow: var(--shadow);
+            }
+
+            .table-stack > tbody > tr > * { box-shadow: none; background: transparent; }
+
+            .table-stack tbody td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                padding: .6rem 0;
+                border: 0;
+                border-bottom: 1px dashed var(--line);
+                text-align: right;
+            }
+
+            .table-stack tbody td:last-child { border-bottom: 0; }
+
+            .table-stack tbody td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                color: var(--muted);
+                font-size: .8rem;
+                text-align: left;
+                flex-shrink: 0;
+            }
+
+            .table-stack tbody td:first-child { display: block; text-align: left; padding-top: .8rem; }
+            .table-stack tbody td:first-child::before { display: none; }
+            .table-stack tbody td.cell-block { display: block; text-align: left; min-width: 0; }
+            .table-stack tbody td.cell-block::before { display: block; margin-bottom: .4rem; }
+            .table-stack tbody td[colspan] { display: block; text-align: center; border: 0; }
+            .table-stack tbody td[colspan]::before { display: none; }
+            .table-stack tbody td.text-end { justify-content: flex-end; flex-wrap: wrap; }
+            .table-stack tbody td.text-end::before { margin-right: auto; }
+        }
+
+        @media (max-width: 640px) {
+            .sk-user { padding: .2rem; }
+            .sk-user > span:last-child { display: none; }
+            .logout-text { display: none; }
+            .sk-brand { font-size: 1.2rem; }
+            .auth-card h2 { font-size: 1.7rem; }
+        }
+
+        @media (max-width: 700px) {
+            .ticket-h {
+                --tear: 100px;
+                grid-template-columns: 1fr;
+                border: 0;
+                -webkit-mask: radial-gradient(circle 12px at 0 var(--tear), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 12px at 100% var(--tear), #0000 97%, #000) right / 51% 100% no-repeat;
+                mask: radial-gradient(circle 12px at 0 var(--tear), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 12px at 100% var(--tear), #0000 97%, #000) right / 51% 100% no-repeat;
+            }
+
+            .th-stub {
+                height: var(--tear);
+                flex-wrap: nowrap;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: .6rem;
+                border-right: 0;
+                border-bottom: 2px dashed rgba(255, 255, 255, .6);
+                padding: 1rem 1.2rem;
+            }
+
+            .th-code { font-size: 1.05rem; }
+            .th-main { padding: 1.1rem 1.2rem 1.3rem; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: .01ms !important;
@@ -1065,7 +1343,7 @@
         </style>
     </noscript>
 </head>
-<body>
+<body class="{{ auth()->check() && ! $__env->hasSection('guest-page') ? 'has-bottom' : '' }}">
 <div id="sk-bar"></div>
 
 @if (! $__env->hasSection('guest-page'))
@@ -1075,46 +1353,55 @@
                 <span class="sk-brand-mark"><i class="bi bi-ticket-perforated-fill"></i></span>
                 SeminarKu
             </a>
-            <button type="button" class="icon-btn sk-toggler" id="nav-toggle" aria-label="Buka menu">
-                <i class="bi bi-list fs-5"></i>
-            </button>
-            <div class="sk-menu-wrap" id="nav-wrap">
-                <nav class="sk-menu">
-                    @auth
-                        @if (auth()->user()->isAdmin())
-                            <a class="sk-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
-                            <a class="sk-link {{ request()->routeIs('admin.events.*') ? 'active' : '' }}" href="{{ route('admin.events.index') }}"><i class="bi bi-calendar-event-fill"></i>Event</a>
-                            <a class="sk-link {{ request()->routeIs('admin.kategori-event.*') ? 'active' : '' }}" href="{{ route('admin.kategori-event.index') }}"><i class="bi bi-tags-fill"></i>Kategori</a>
-                            <a class="sk-link {{ request()->routeIs('admin.pendaftaran.*') ? 'active' : '' }}" href="{{ route('admin.pendaftaran.index') }}"><i class="bi bi-people-fill"></i>Pendaftaran</a>
-                        @else
-                            <a class="sk-link {{ request()->routeIs('peserta.dashboard') ? 'active' : '' }}" href="{{ route('peserta.dashboard') }}"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
-                            <a class="sk-link {{ request()->routeIs('peserta.events.*') ? 'active' : '' }}" href="{{ route('peserta.events.index') }}"><i class="bi bi-search"></i>Cari event</a>
-                            <a class="sk-link {{ request()->routeIs('peserta.pendaftaran.*') ? 'active' : '' }}" href="{{ route('peserta.pendaftaran.index') }}"><i class="bi bi-ticket-perforated-fill"></i>Tiket saya</a>
-                        @endif
-                    @endauth
-                </nav>
-                <div class="sk-right">
-                    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti tema"><i class="bi bi-moon-stars-fill"></i></button>
-                    @auth
-                        <div class="sk-user">
-                            <span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
-                            <span>
-                                <strong>{{ auth()->user()->name }}</strong>
-                                <small>{{ auth()->user()->isAdmin() ? 'Panitia' : 'Peserta' }}</small>
-                            </span>
-                        </div>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="btn btn-ghost btn-sm" data-no-load="1"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button>
-                        </form>
+            <nav class="sk-menu">
+                @auth
+                    @if (auth()->user()->isAdmin())
+                        <a class="sk-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
+                        <a class="sk-link {{ request()->routeIs('admin.events.*') ? 'active' : '' }}" href="{{ route('admin.events.index') }}"><i class="bi bi-calendar-event-fill"></i>Event</a>
+                        <a class="sk-link {{ request()->routeIs('admin.kategori-event.*') ? 'active' : '' }}" href="{{ route('admin.kategori-event.index') }}"><i class="bi bi-tags-fill"></i>Kategori</a>
+                        <a class="sk-link {{ request()->routeIs('admin.pendaftaran.*') ? 'active' : '' }}" href="{{ route('admin.pendaftaran.index') }}"><i class="bi bi-people-fill"></i>Pendaftaran</a>
                     @else
-                        <a class="btn btn-ghost btn-sm" href="{{ route('login') }}">Masuk</a>
-                        <a class="btn btn-primary btn-sm" href="{{ route('register') }}">Daftar</a>
-                    @endauth
-                </div>
+                        <a class="sk-link {{ request()->routeIs('peserta.dashboard') ? 'active' : '' }}" href="{{ route('peserta.dashboard') }}"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
+                        <a class="sk-link {{ request()->routeIs('peserta.events.*') ? 'active' : '' }}" href="{{ route('peserta.events.index') }}"><i class="bi bi-search"></i>Cari event</a>
+                        <a class="sk-link {{ request()->routeIs('peserta.pendaftaran.*') ? 'active' : '' }}" href="{{ route('peserta.pendaftaran.index') }}"><i class="bi bi-ticket-perforated-fill"></i>Tiket saya</a>
+                    @endif
+                @endauth
+            </nav>
+            <div class="sk-right">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti tema"><i class="bi bi-moon-stars-fill"></i></button>
+                @auth
+                    <div class="sk-user">
+                        <span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                        <span>
+                            <strong>{{ auth()->user()->name }}</strong>
+                            <small>{{ auth()->user()->isAdmin() ? 'Panitia' : 'Peserta' }}</small>
+                        </span>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-ghost btn-sm" data-no-load="1" aria-label="Keluar"><i class="bi bi-box-arrow-right me-1"></i><span class="logout-text">Keluar</span></button>
+                    </form>
+                @else
+                    <a class="btn btn-ghost btn-sm" href="{{ route('login') }}">Masuk</a>
+                    <a class="btn btn-primary btn-sm" href="{{ route('register') }}">Daftar</a>
+                @endauth
             </div>
         </div>
     </header>
+    @auth
+        <nav class="sk-bottom" aria-label="Navigasi utama">
+            @if (auth()->user()->isAdmin())
+                <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><i class="bi bi-grid-1x2-fill"></i>Beranda</a>
+                <a class="{{ request()->routeIs('admin.events.*') ? 'active' : '' }}" href="{{ route('admin.events.index') }}"><i class="bi bi-calendar-event-fill"></i>Event</a>
+                <a class="{{ request()->routeIs('admin.kategori-event.*') ? 'active' : '' }}" href="{{ route('admin.kategori-event.index') }}"><i class="bi bi-tags-fill"></i>Kategori</a>
+                <a class="{{ request()->routeIs('admin.pendaftaran.*') ? 'active' : '' }}" href="{{ route('admin.pendaftaran.index') }}"><i class="bi bi-people-fill"></i>Peserta</a>
+            @else
+                <a class="{{ request()->routeIs('peserta.dashboard') ? 'active' : '' }}" href="{{ route('peserta.dashboard') }}"><i class="bi bi-grid-1x2-fill"></i>Beranda</a>
+                <a class="{{ request()->routeIs('peserta.events.*') ? 'active' : '' }}" href="{{ route('peserta.events.index') }}"><i class="bi bi-search"></i>Cari</a>
+                <a class="{{ request()->routeIs('peserta.pendaftaran.*') ? 'active' : '' }}" href="{{ route('peserta.pendaftaran.index') }}"><i class="bi bi-ticket-perforated-fill"></i>Tiket</a>
+            @endif
+        </nav>
+    @endauth
 @endif
 
 <main class="@yield('main-class', 'sk-main')">
@@ -1166,14 +1453,6 @@
             });
         }
 
-        var toggler = document.getElementById('nav-toggle');
-        var wrap = document.getElementById('nav-wrap');
-        if (toggler && wrap) {
-            toggler.addEventListener('click', function () {
-                wrap.classList.toggle('open');
-            });
-        }
-
         document.querySelectorAll('.sk-toast').forEach(function (toast) {
             var close = function () {
                 toast.classList.add('hide');
@@ -1188,6 +1467,67 @@
                 });
             }
         });
+
+        function confetti() {
+            var canvas = document.createElement('canvas');
+            canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4000';
+            document.body.appendChild(canvas);
+            var ctx = canvas.getContext('2d');
+            var w = canvas.width = window.innerWidth;
+            var h = canvas.height = window.innerHeight;
+            var colors = ['#ffc83d', '#ff5a7a', '#3b3bf5', '#12b886', '#35c7ff', '#ffffff'];
+            var parts = [];
+            for (var i = 0; i < 150; i++) {
+                parts.push({
+                    x: w / 2 + (Math.random() - .5) * w * .3,
+                    y: h * .38,
+                    vx: (Math.random() - .5) * 15,
+                    vy: Math.random() * -15 - 4,
+                    s: Math.random() * 8 + 5,
+                    r: Math.random() * 6,
+                    vr: (Math.random() - .5) * .45,
+                    c: colors[Math.floor(Math.random() * colors.length)],
+                    bar: Math.random() < .55
+                });
+            }
+            var start = performance.now();
+            function frame(now) {
+                ctx.clearRect(0, 0, w, h);
+                var alive = false;
+                parts.forEach(function (p) {
+                    p.vy += .36;
+                    p.vx *= .99;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.r += p.vr;
+                    if (p.y < h + 30) { alive = true; }
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.r);
+                    ctx.fillStyle = p.c;
+                    if (p.bar) {
+                        ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.s / 2.5, 0, 7);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                });
+                if (alive && now - start < 5200) {
+                    requestAnimationFrame(frame);
+                } else {
+                    canvas.remove();
+                }
+            }
+            requestAnimationFrame(frame);
+        }
+
+        window.confetti = confetti;
+
+        if (document.querySelector('.sk-toast[data-confetti]') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setTimeout(confetti, 380);
+        }
 
         document.addEventListener('click', function (e) {
             var pass = e.target.closest('.pass-toggle');

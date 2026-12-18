@@ -28,20 +28,20 @@
     <div class="card enter" style="--i: 2">
         <div class="card-header">Daftar pendaftar</div>
         <div class="table-card">
-            <table class="table table-hover align-middle">
+            <table class="table table-hover align-middle table-stack">
                 <thead><tr><th>Peserta</th><th>Kode tiket</th><th>Status</th><th>Pembayaran</th></tr></thead>
                 <tbody>
                     @forelse ($event->pendaftaran as $p)
                         <tr>
-                            <td>
+                            <td data-label="Peserta">
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="avatar">{{ mb_strtoupper(mb_substr($p->peserta->nama, 0, 1)) }}</span>
                                     <span class="fw-bold">{{ $p->peserta->nama }}</span>
                                 </div>
                             </td>
-                            <td class="fw-semibold">{{ $p->kode_tiket }}</td>
-                            <td><x-status :value="$p->status" /></td>
-                            <td>
+                            <td data-label="Kode tiket" class="fw-semibold">{{ $p->kode_tiket }}</td>
+                            <td data-label="Status"><x-status :value="$p->status" /></td>
+                            <td data-label="Pembayaran">
                                 @if ($p->pembayaran)
                                     <x-status :value="$p->pembayaran->status" />
                                 @else

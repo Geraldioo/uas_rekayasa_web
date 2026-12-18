@@ -3,6 +3,8 @@
 @section('content')
     <x-page-header title="Temukan seminar" subtitle="Pilih event yang cocok, lalu daftar dalam satu klik." />
 
+    <x-ribbon />
+
     <form method="GET" class="toolbar enter" style="--i: 1">
         <div class="field-wrap">
             <i class="bi bi-search field-icon"></i>

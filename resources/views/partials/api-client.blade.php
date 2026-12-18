@@ -43,10 +43,12 @@
         return wrap;
     }
 
-    function buatBaris(items) {
+    function buatBaris(items, labels, blok) {
         const tr = document.createElement('tr');
-        items.forEach(function (item) {
+        items.forEach(function (item, i) {
             const td = document.createElement('td');
+            if (labels && labels[i]) { td.setAttribute('data-label', labels[i]); }
+            if (blok === i) { td.className = 'cell-block'; }
             if (item instanceof Node) {
                 td.appendChild(item);
             } else {

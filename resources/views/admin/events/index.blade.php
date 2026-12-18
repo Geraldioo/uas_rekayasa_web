@@ -22,7 +22,7 @@
 
     <div class="card enter" style="--i: 2">
         <div class="table-card">
-            <table class="table table-hover align-middle">
+            <table class="table table-hover align-middle table-stack">
                 <thead>
                     <tr>
                         <th>Event</th>
@@ -39,24 +39,24 @@
                             $persen = min(100, (int) round($event->terisi / max(1, $event->kuota) * 100));
                         @endphp
                         <tr>
-                            <td>
+                            <td data-label="Event">
                                 <div class="fw-bold">{{ $event->judul }}</div>
                                 <span class="cat-chip mt-1" style="--h: {{ ($event->kategori_event_id * 67) % 360 }}">{{ $event->kategori->nama }}</span>
                             </td>
-                            <td class="text-nowrap">{{ $event->tanggal_event->translatedFormat('d M Y') }}<br><small class="text-secondary">{{ $event->tanggal_event->format('H:i') }}</small></td>
-                            <td class="fw-bold text-nowrap">{{ $event->harga > 0 ? 'Rp'.number_format($event->harga, 0, ',', '.') : 'Gratis' }}</td>
-                            <td>
+                            <td data-label="Tanggal" class="text-nowrap"><span>{{ $event->tanggal_event->translatedFormat('d M Y') }} <small class="text-secondary">{{ $event->tanggal_event->format('H:i') }}</small></span></td>
+                            <td data-label="Harga" class="fw-bold text-nowrap">{{ $event->harga > 0 ? 'Rp'.number_format($event->harga, 0, ',', '.') : 'Gratis' }}</td>
+                            <td data-label="Kursi terisi" class="cell-block">
                                 <div class="meter {{ $persen >= 100 ? 'full' : ($persen >= 80 ? 'warn' : '') }}"><span style="--w: {{ $persen }}%"></span></div>
                                 <small class="text-secondary fw-semibold">{{ $event->terisi }} dari {{ $event->kuota }} kursi</small>
                             </td>
-                            <td>
+                            <td data-label="Pendaftaran">
                                 @if ($event->pendaftaranDibuka())
                                     <x-status value="buka" />
                                 @else
                                     <x-status value="tutup" />
                                 @endif
                             </td>
-                            <td class="text-end text-nowrap">
+                            <td data-label="Aksi" class="text-end text-nowrap">
                                 <a href="{{ route('admin.events.show', $event) }}" class="btn btn-soft btn-icon" title="Lihat detail" aria-label="Lihat detail"><i class="bi bi-eye"></i></a>
                                 <a href="{{ route('admin.events.edit', $event) }}" class="btn btn-soft s-warn btn-icon" title="Ubah" aria-label="Ubah"><i class="bi bi-pencil-square"></i></a>
                                 <form method="POST" action="{{ route('admin.events.destroy', $event) }}" class="d-inline" data-confirm="Event {{ $event->judul }} akan dihapus permanen." data-confirm-title="Hapus event?">

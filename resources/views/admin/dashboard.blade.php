@@ -7,6 +7,7 @@
         <span class="shape s1"></span>
         <span class="shape s2"></span>
         <span class="shape s3"></span>
+        <x-festive />
         <span class="sticker"><i class="bi bi-megaphone-fill"></i>Panitia</span>
         <h1>Halo, {{ strtok(auth()->user()->name, ' ') }}.</h1>
         <p>{{ now()->translatedFormat('l, d F Y') }}. Pantau event, peserta, dan pembayaran yang menunggu verifikasi.</p>
@@ -40,6 +41,8 @@
             </div>
         @endforeach
     </div>
+
+    <x-ribbon />
 
     @include('partials.api-events')
 @endsection

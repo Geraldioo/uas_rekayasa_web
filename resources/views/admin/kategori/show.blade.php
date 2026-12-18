@@ -10,14 +10,14 @@
     <div class="card enter" style="--i: 1">
         <div class="card-header">Event pada kategori ini</div>
         <div class="table-card">
-            <table class="table table-hover align-middle">
+            <table class="table table-hover align-middle table-stack">
                 <thead><tr><th>Judul</th><th>Tanggal</th><th>Pendaftaran</th></tr></thead>
                 <tbody>
                     @forelse ($kategori->events as $event)
                         <tr>
-                            <td><a class="fw-bold" href="{{ route('admin.events.show', $event) }}">{{ $event->judul }}</a></td>
-                            <td>{{ $event->tanggal_event->translatedFormat('d M Y, H:i') }}</td>
-                            <td><x-status :value="$event->status" /></td>
+                            <td data-label="Judul"><a class="fw-bold" href="{{ route('admin.events.show', $event) }}">{{ $event->judul }}</a></td>
+                            <td data-label="Tanggal">{{ $event->tanggal_event->translatedFormat('d M Y, H:i') }}</td>
+                            <td data-label="Pendaftaran"><x-status :value="$event->status" /></td>
                         </tr>
                     @empty
                         <tr><td colspan="3"><x-empty icon="bi-calendar-x" title="Belum ada event" text="Kategori ini belum dipakai oleh event mana pun." /></td></tr>

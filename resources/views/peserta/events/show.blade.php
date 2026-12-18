@@ -8,6 +8,7 @@
         <span class="shape s1"></span>
         <span class="shape s2"></span>
         <span class="shape s3"></span>
+        <x-festive />
         <span class="sticker"><i class="bi bi-tag-fill"></i>{{ $event->kategori->nama }}</span>
         <h1>{{ $event->judul }}</h1>
         <p>{{ $event->tanggal_event->translatedFormat('l, d F Y') }} pukul {{ $event->tanggal_event->format('H:i') }} WIB di {{ $event->lokasi }}.</p>
